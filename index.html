@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Imposter Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 Imposter Game</h1>
+            <p>Find the imposter among us!</p>
+        </div>
+
+        <div class="content">
+            <!-- Landing Screen -->
+            <div id="landing" class="screen active">
+                <div class="game-rules">
+                    <h4>🎮 How to Play:</h4>
+                    <ul>
+                        <li>All players get the same word except one imposter</li>
+                        <li>The imposter gets a similar but different word</li>
+                        <li>Give clues about your word, then vote for the imposter</li>
+                        <li>Best of 3 rounds - imposter must survive all rounds to win!</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label for="playerName">Enter Your Name:</label>
+                    <input type="text" id="playerName" placeholder="Your awesome name..." maxlength="20">
+                </div>
+
+                <div class="landing-buttons">
+                    <button class="btn btn-success" onclick="createLobby()">🏠 Create New Lobby</button>
+                    <button class="btn" onclick="showJoinForm()">🚪 Join Existing Lobby</button>
+                </div>
+
+                <div id="joinForm" class="form-group hidden">
+                    <label for="roomId">Room ID:</label>
+                    <input type="text" id="roomId" placeholder="Enter room ID..." maxlength="10">
+                    <button class="btn" onclick="joinLobby()">Join Lobby</button>
+                </div>
+            </div>
+
+            <!-- Lobby Screen -->
+            <div id="lobby" class="screen">
+                <div class="room-info">
+                    <p>Room ID</p>
+                    <div class="room-id" id="displayRoomId"></div>
+                    <p class="share-text">Share this ID with your friends!</p>
+                </div>
+
+                <div class="players-list">
+                    <h3>👥 Players in Lobby (<span id="playerCount">0</span>)</h3>
+                    <div id="playersList"></div>
+                </div>
+
+                <div class="game-status">
+                    <p id="lobbyStatus">Waiting for players to join...</p>
+                </div>
+
+                <div class="lobby-buttons">
+                    <button class="btn btn-success" id="startGameBtn" disabled>🚀 Start Game</button>
+                    <button class="btn btn-danger" onclick="leaveLobby()">🚪 Leave Lobby</button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game" class="screen">
+                <div class="round-info">
+                    <div class="round-badge">Round <span id="currentRound">1</span>/3</div>
+                    <div class="round-badge">Phase: <span id="gamePhase">Words</span></div>
+                    <div class="round-badge">Players: <span id="gamePlayers">0</span></div>
+                </div>
+
+                <div id="wordSection" class="game-section hidden">
+                    <div class="word-display">
+                        <h2 id="playerWord">LOADING...</h2>
+                        <p>This is your word. Give clues but don't say it directly!</p>
+                    </div>
+                </div>
+
+                <div id="clueSection" class="game-section hidden">
+                    <div class="clue-section">
+                        <h3>💭 Give a Clue About Your Word</h3>
+                        <input type="text" id="clueInput" class="clue-input" placeholder="Enter your clue here..." maxlength="100">
+                        <button class="btn" id="submitClueBtn" onclick="submitClue()">Submit Clue</button>
+                        <div class="clues-list">
+                            <h4>📝 All Player Clues:</h4>
+                            <div id="cluesList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="votingSection" class="game-section hidden">
+                    <div class="voting-section">
+                        <h3>🗳️ Vote for the Imposter</h3>
+                        <p>Based on the clues, who do you think is the imposter?</p>
+                        <div class="vote-buttons" id="voteButtons"></div>
+                    </div>
+                </div>
+
+                <div id="resultsSection" class="game-section hidden">
+                    <div class="results-section">
+                        <h3>📊 Vote Results</h3>
+                        <div id="voteResults"></div>
+                        <div id="roundResult"></div>
+                    </div>
+                </div>
+
+                <div id="gameOverSection" class="game-section hidden">
+                    <div class="winner-announcement" id="gameWinner"></div>
+                    <div class="game-over-buttons">
+                        <button class="btn btn-success" id="newGameBtn" onclick="newGame()" hidden>🔄 New Game</button>
+                        <button class="btn btn-danger" onclick="leaveLobby()">🚪 Leave Game</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Screen -->
+            <div id="loading" class="screen">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Connecting to game server...</p>
+                </div>
+            </div>
+
+            <!-- Error Display -->
+            <div id="errorDisplay" class="error hidden"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
